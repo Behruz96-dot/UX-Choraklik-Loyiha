@@ -1,41 +1,78 @@
-/* Umumiy sozlamalar */
+/* ==============================
+   E05 — 12 ustunli CSS Grid
+   8pt oraliqlar tizimi
+   ============================== */
+
+:root {
+  --ink: #172554;
+  --muted: #64748b;
+  --primary: #4f46e5;
+  --primary-dark: #3730a3;
+  --surface: #ffffff;
+  --page: #f4f6fc;
+  --line: #e2e8f0;
+  --soft-blue: #eef2ff;
+  --soft-purple: #f5f3ff;
+  --radius: 16px;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  padding: 32px 0;
-  font-family: Arial, Helvetica, sans-serif;
-  color: #172554;
-  background: #f8fafc;
+  padding: 48px 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 0%, #e7eaff 0, transparent 28rem),
+    var(--page);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
   line-height: 1.6;
 }
 
-/* 12 ustunli Grid konteyner */
-.container {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 16px; /* 8pt tizimiga mos: 8, 16, 24, 32... */
-  width: calc(100% - 32px);
+.page-shell {
+  width: calc(100% - 40px);
   max-width: 1200px;
   margin: 0 auto;
 }
 
-/* Sahifa sarlavhasi — 12 ustun */
+/* Sahifa sarlavhasi */
 .page-heading {
-  grid-column: span 12;
-  padding: 8px 0 16px;
+  margin-bottom: 28px;
+  padding: 28px 32px;
+  color: #ffffff;
+  background: linear-gradient(120deg, #312e81, #4f46e5 62%, #6366f1);
+  border-radius: 20px;
+  box-shadow: 0 14px 35px rgba(49, 46, 129, 0.16);
 }
 
-.eyebrow,
-.section-tag {
-  display: inline-block;
-  margin: 0 0 8px;
-  color: #4f46e5;
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 22px;
+  padding: 6px 11px;
+  color: #e0e7ff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.brand-mark span {
+  color: #c7d2fe;
+  font-weight: 500;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: #c7d2fe;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
 }
 
 h1,
@@ -47,163 +84,313 @@ p {
 
 h1 {
   margin-bottom: 8px;
-  font-size: clamp(28px, 4vw, 40px);
-  line-height: 1.2;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -1.2px;
 }
 
 .intro {
+  max-width: 650px;
   margin-bottom: 0;
-  color: #64748b;
+  color: #e0e7ff;
+  font-size: 16px;
 }
 
-/* Boshlang'ich talab: asosiy kontent va yon panel */
-.main,
-.aside {
-  min-height: 120px;
-  padding: 24px;
-  background: #eef2ff;
-  border: 1px solid #dbe4ff;
-  border-radius: 12px;
+/* Topshiriqning asosiy 12 ustunli Grid konteyneri */
+.container {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px; /* 8pt tizimi: 8, 16, 24, 32... */
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
 }
 
+/* Main — 8 ustun */
 .main {
   grid-column: span 8;
+  min-width: 0;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 26px rgba(30, 41, 59, 0.05);
 }
 
+/* Aside — 4 ustun */
 .aside {
   grid-column: span 4;
-  background: #f1f5ff;
+  min-width: 0;
+  padding: 24px;
+  background: linear-gradient(160deg, #ffffff, var(--soft-purple));
+  border: 1px solid #e7e3ff;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 26px rgba(30, 41, 59, 0.05);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.section-tag {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.column-count {
+  padding: 5px 9px;
+  color: var(--primary-dark);
+  background: #eef2ff;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 .main h2,
 .aside h2 {
-  margin-bottom: 8px;
-  font-size: 24px;
+  margin-bottom: 7px;
+  font-size: 25px;
+  letter-spacing: -0.5px;
 }
 
 .lead,
 .aside-intro {
-  color: #475569;
+  margin-bottom: 22px;
+  color: var(--muted);
+  font-size: 14px;
 }
 
+/* Kontent kartalari */
 .content-card {
   margin-top: 16px;
   padding: 20px;
+  background: #fbfcff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.card-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 12px;
+  place-items: center;
+  color: var(--primary);
+  background: #eef2ff;
+  border-radius: 9px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.content-card h3 {
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.content-card p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* 8 + 4 ustun taqsimotining vizual namunasi */
+.grid-demo {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.demo-main,
+.demo-aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 76px;
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.demo-main {
+  grid-column: span 8;
+  color: #ffffff;
+  background: linear-gradient(135deg, #4338ca, #6366f1);
+}
+
+.demo-aside {
+  grid-column: span 4;
+  color: #3730a3;
+  background: #e0e7ff;
+}
+
+.demo-main strong,
+.demo-aside strong {
+  margin-top: 3px;
+  font-size: 19px;
+}
+
+/* 8pt spacing ko'rsatkichlari */
+.spacing-scale {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.spacing-scale div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 11px 4px;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid transparent;
+  border-radius: 9px;
+}
+
+.spacing-scale span {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.spacing-scale small {
+  font-size: 10px;
+}
+
+.spacing-scale .selected {
+  color: #ffffff;
+  background: var(--primary);
+  box-shadow: 0 5px 12px rgba(79, 70, 229, 0.2);
+}
+
+.content-card .scale-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Yon panel statistik kartalari */
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 12px;
   background: #ffffff;
+  border: 1px solid #e8e7f5;
+  border-radius: 10px;
+}
+
+.stat-number {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: var(--primary);
+  background: #eef2ff;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.stat-card strong,
+.stat-card small {
+  display: block;
+}
+
+.stat-card strong {
+  font-size: 13px;
+}
+
+.stat-card small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.note-card {
+  margin-top: 16px;
+  padding: 15px;
+  color: #3730a3;
+  background: #eef2ff;
   border: 1px solid #dbe4ff;
   border-radius: 10px;
 }
 
-.content-card h3 {
-  margin-bottom: 8px;
-  font-size: 17px;
-}
-
-.content-card p {
-  margin-bottom: 16px;
-  color: #475569;
-}
-
-/* 12 ustun taqsimotining ko'rgazmali namunasi */
-.column-preview {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.main-columns {
-  grid-column: span 8;
-  padding: 12px 8px;
-  color: #ffffff;
-  background: #4f46e5;
-  border-radius: 6px;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.aside-columns {
-  grid-column: span 4;
-  padding: 12px 8px;
-  color: #1e40af;
-  background: #dbeafe;
-  border-radius: 6px;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-/* 8pt tizimidagi qiymatlar */
-.spacing-values {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.spacing-values span {
-  padding: 6px 10px;
-  color: #475569;
-  background: #f1f5f9;
-  border-radius: 6px;
-  font-size: 12px;
-}
-
-.spacing-values .active {
-  color: #ffffff;
-  background: #4f46e5;
-}
-
-/* Yon panel ma'lumotlari */
-.info-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 12px;
-  padding: 12px;
-  background: #ffffff;
-  border: 1px solid #dbe4ff;
-  border-radius: 8px;
-}
-
-.info-label {
-  color: #64748b;
-  font-size: 12px;
-}
-
-.info-item strong {
-  font-size: 14px;
-}
-
-.page-footer {
-  grid-column: span 12;
-  padding: 8px 0;
-  color: #64748b;
+.note-card strong {
   font-size: 13px;
 }
 
-.page-footer p {
-  margin: 0;
+.note-card p {
+  margin: 5px 0 0;
+  color: #4b5563;
+  font-size: 12px;
 }
 
-/* Mobil qurilmalar: barcha asosiy bloklar to'liq kenglikda */
-@media (max-width: 600px) {
+/* Footer */
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 15px 3px;
+  color: var(--muted);
+  border-top: 1px solid #dbe2ef;
+  font-size: 12px;
+}
+
+/* Planshet va kichik ekranlar */
+@media (max-width: 760px) {
   body {
-    padding: 20px 0;
+    padding: 24px 0;
   }
 
-  .page-heading,
-  .main,
-  .aside,
-  .page-footer {
+  .container {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .main {
     grid-column: span 12;
+  }
+
+  .aside {
+    grid-column: span 12;
+  }
+}
+
+/* Telefon ekranlari */
+@media (max-width: 480px) {
+  .page-shell {
+    width: calc(100% - 24px);
+  }
+
+  .page-heading {
+    padding: 22px 20px;
+    border-radius: 14px;
   }
 
   .main,
   .aside {
-    padding: 18px;
+    padding: 19px;
+    border-radius: 13px;
   }
 
   .content-card {
-    padding: 16px;
+    padding: 15px;
+  }
+
+  .page-footer {
+    flex-direction: column;
   }
 }
