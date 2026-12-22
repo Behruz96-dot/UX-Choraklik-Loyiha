@@ -3,13 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>E05 - 12 ustunli Grid</title>
+  <meta name="description" content="12 ustunli CSS Grid va 8pt oraliqlar tizimi bo'yicha amaliy topshiriq.">
+  <title>E05 — 12 ustunli Grid va 8pt oraliqlar</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
-    <div class="main">Asosiy kontent</div>
-    <div class="aside">Yon panel</div>
+    <header class="page-heading">
+      <p class="eyebrow">E05 · CSS GRID AMALIY TOPSHIRIG'I</p>
+      <h1>12 ustunli Grid tizimi</h1>
+      <p class="intro">12 ta teng ustun, 8pt oraliqlar tizimi va moslashuvchan sahifa maketi.</p>
+    </header>
+
+    <main class="main">
+      <span class="section-tag">MAIN · 8 USTUN</span>
+      <h2>Asosiy kontent</h2>
+      <p class="lead">CSS Grid yordamida sahifa elementlarini tartibli va qulay joylashtirish.</p>
+
+      <div class="content-card">
+        <h3>12 ustunli tuzilma</h3>
+        <p>Konteyner 12 ta teng ustunga bo'lingan. Asosiy kontent ulardan 8 tasini egallaydi.</p>
+        <div class="column-preview" aria-label="12 ustunli grid: 8 ta asosiy kontent va 4 ta yon panel">
+          <span class="main-columns">MAIN · 8</span>
+          <span class="aside-columns">ASIDE · 4</span>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <h3>8pt oraliqlar tizimi</h3>
+        <p>Elementlar orasidagi 16px masofa 8 ga karrali qiymat bo'lib, maketda izchil oraliqni ta'minlaydi.</p>
+        <div class="spacing-values">
+          <span>8px</span>
+          <span class="active">16px · ishlatilgan</span>
+          <span>24px</span>
+          <span>32px</span>
+        </div>
+      </div>
+    </main>
+
+    <aside class="aside">
+      <span class="section-tag">ASIDE · 4 USTUN</span>
+      <h2>Yon panel</h2>
+      <p class="aside-intro">Loyiha bo'yicha asosiy texnik ma'lumotlar.</p>
+
+      <div class="info-item">
+        <span class="info-label">Grid ustunlari</span>
+        <strong>12 ta teng ustun</strong>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Asosiy kontent</span>
+        <strong>8 ustun (66,67%)</strong>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Yon panel</span>
+        <strong>4 ustun (33,33%)</strong>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Gutter</span>
+        <strong>16px</strong>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Konteyner</span>
+        <strong>Max-width: 1200px</strong>
+      </div>
+    </aside>
+
+    <footer class="page-footer">
+      <p>Amaliy topshiriq E05 · HTML va CSS Grid</p>
+    </footer>
   </div>
 </body>
 </html>
