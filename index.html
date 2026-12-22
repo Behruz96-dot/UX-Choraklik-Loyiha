@@ -3,73 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="12 ustunli CSS Grid va 8pt oraliqlar tizimi bo'yicha amaliy topshiriq.">
+  <meta name="description" content="12 ustunli CSS Grid va 8pt oraliqlar tizimi bo'yicha E05 amaliy topshirig'i.">
   <title>E05 — 12 ustunli Grid va 8pt oraliqlar</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-  <div class="container">
+  <div class="page-shell">
     <header class="page-heading">
-      <p class="eyebrow">E05 · CSS GRID AMALIY TOPSHIRIG'I</p>
+      <div class="brand-mark">E05 <span>CSS GRID</span></div>
+      <p class="eyebrow">AMALIY TOPSHIRIQ · MAVZU 4.2</p>
       <h1>12 ustunli Grid tizimi</h1>
-      <p class="intro">12 ta teng ustun, 8pt oraliqlar tizimi va moslashuvchan sahifa maketi.</p>
+      <p class="intro">Tartibli maket, aniq oraliqlar va moslashuvchan veb-sahifa tuzilmasi.</p>
     </header>
 
-    <main class="main">
-      <span class="section-tag">MAIN · 8 USTUN</span>
-      <h2>Asosiy kontent</h2>
-      <p class="lead">CSS Grid yordamida sahifa elementlarini tartibli va qulay joylashtirish.</p>
-
-      <div class="content-card">
-        <h3>12 ustunli tuzilma</h3>
-        <p>Konteyner 12 ta teng ustunga bo'lingan. Asosiy kontent ulardan 8 tasini egallaydi.</p>
-        <div class="column-preview" aria-label="12 ustunli grid: 8 ta asosiy kontent va 4 ta yon panel">
-          <span class="main-columns">MAIN · 8</span>
-          <span class="aside-columns">ASIDE · 4</span>
+    <div class="container">
+      <main class="main">
+        <div class="section-heading">
+          <span class="section-tag">01 / ASOSIY QISM</span>
+          <span class="column-count">8 USTUN</span>
         </div>
-      </div>
+        <h2>Asosiy kontent</h2>
+        <p class="lead">CSS Grid yordamida sahifa elementlarini tartibli va qulay joylashtiramiz.</p>
 
-      <div class="content-card">
-        <h3>8pt oraliqlar tizimi</h3>
-        <p>Elementlar orasidagi 16px masofa 8 ga karrali qiymat bo'lib, maketda izchil oraliqni ta'minlaydi.</p>
-        <div class="spacing-values">
-          <span>8px</span>
-          <span class="active">16px · ishlatilgan</span>
-          <span>24px</span>
-          <span>32px</span>
+        <section class="content-card">
+          <div class="card-icon">▦</div>
+          <div>
+            <h3>12 ustunli tuzilma</h3>
+            <p>Konteyner 12 ta teng ustundan tashkil topadi. Asosiy kontent 8 ta, yon panel esa 4 ta ustunni egallaydi.</p>
+          </div>
+          <div class="grid-demo" aria-label="12 ustunli grid taqsimoti">
+            <div class="demo-main">MAIN <strong>8/12</strong></div>
+            <div class="demo-aside">ASIDE <strong>4/12</strong></div>
+          </div>
+        </section>
+
+        <section class="content-card">
+          <div class="card-icon">↔</div>
+          <div>
+            <h3>8pt oraliqlar tizimi</h3>
+            <p>Elementlar orasida 16px masofa ishlatiladi. Bu qiymat 8 ga karrali bo‘lib, dizayn izchilligini saqlaydi.</p>
+          </div>
+          <div class="spacing-scale">
+            <div><span>8</span><small>8px</small></div>
+            <div class="selected"><span>16</span><small>16px</small></div>
+            <div><span>24</span><small>24px</small></div>
+            <div><span>32</span><small>32px</small></div>
+          </div>
+          <p class="scale-note">Loyihada asosiy gutter: <strong>16px</strong></p>
+        </section>
+      </main>
+
+      <aside class="aside">
+        <div class="section-heading">
+          <span class="section-tag">02 / QO‘SHIMCHA</span>
+          <span class="column-count">4 USTUN</span>
         </div>
-      </div>
-    </main>
+        <h2>Yon panel</h2>
+        <p class="aside-intro">Loyihaning asosiy texnik ko‘rsatkichlari.</p>
 
-    <aside class="aside">
-      <span class="section-tag">ASIDE · 4 USTUN</span>
-      <h2>Yon panel</h2>
-      <p class="aside-intro">Loyiha bo'yicha asosiy texnik ma'lumotlar.</p>
+        <div class="stat-card">
+          <span class="stat-number">12</span>
+          <div><strong>Grid ustunlari</strong><small>Teng kenglikdagi ustunlar</small></div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">8</span>
+          <div><strong>Main</strong><small>Asosiy kontent ustunlari</small></div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">4</span>
+          <div><strong>Aside</strong><small>Yon panel ustunlari</small></div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">16</span>
+          <div><strong>Gutter (px)</strong><small>8pt tizimiga mos oraliq</small></div>
+        </div>
 
-      <div class="info-item">
-        <span class="info-label">Grid ustunlari</span>
-        <strong>12 ta teng ustun</strong>
-      </div>
-      <div class="info-item">
-        <span class="info-label">Asosiy kontent</span>
-        <strong>8 ustun (66,67%)</strong>
-      </div>
-      <div class="info-item">
-        <span class="info-label">Yon panel</span>
-        <strong>4 ustun (33,33%)</strong>
-      </div>
-      <div class="info-item">
-        <span class="info-label">Gutter</span>
-        <strong>16px</strong>
-      </div>
-      <div class="info-item">
-        <span class="info-label">Konteyner</span>
-        <strong>Max-width: 1200px</strong>
-      </div>
-    </aside>
+        <div class="note-card">
+          <strong>Responsive dizayn</strong>
+          <p>600px dan kichik ekranlarda asosiy kontent va yon panel to‘liq kenglikda, ketma-ket joylashadi.</p>
+        </div>
+      </aside>
+    </div>
 
     <footer class="page-footer">
-      <p>Amaliy topshiriq E05 · HTML va CSS Grid</p>
+      <span>E05 · CSS GRID</span>
+      <span>12 ustun · 8pt spacing · Responsive layout</span>
     </footer>
   </div>
 </body>
