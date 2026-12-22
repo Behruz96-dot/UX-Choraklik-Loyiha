@@ -1,0 +1,37 @@
+/* Barcha elementlar uchun */
+* {
+  box-sizing: border-box;
+}
+
+/* Boshlang'ich stillar */
+.main, .aside {
+  background: #eef2ff;
+  padding: 16px;
+  min-height: 120px;
+}
+
+/* 12 ustunli Grid konteyner */
+.container {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px; /* 8pt tizimiga mos */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Asosiy kontent - 8 ta ustun */
+.main {
+  grid-column: span 8;
+}
+
+/* Yon panel - 4 ta ustun */
+.aside {
+  grid-column: span 4;
+}
+
+/* Mobil qurilmalar uchun */
+@media (max-width: 600px) {
+  .main, .aside {
+    grid-column: span 12;
+  }
+}
