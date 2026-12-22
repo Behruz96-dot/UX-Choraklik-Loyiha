@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="12 ustunli CSS Grid va 8pt oraliqlar tizimi bo'yicha E05 amaliy topshirig'i.">
   <title>E05 — 12 ustunli Grid va 8pt oraliqlar</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <div class="page-shell">
@@ -31,9 +31,26 @@
             <h3>12 ustunli tuzilma</h3>
             <p>Konteyner 12 ta teng ustundan tashkil topadi. Asosiy kontent 8 ta, yon panel esa 4 ta ustunni egallaydi.</p>
           </div>
-          <div class="grid-demo" aria-label="12 ustunli grid taqsimoti">
-            <div class="demo-main">MAIN <strong>8/12</strong></div>
-            <div class="demo-aside">ASIDE <strong>4/12</strong></div>
+          <div class="grid-demo-wrap">
+            <p class="demo-caption">12 ta teng ustun — har bir katak bitta ustun</p>
+            <div class="grid-demo" aria-label="12 ustun: 1 dan 8 gacha Main, 9 dan 12 gacha Aside">
+              <span class="grid-cell main-track">1</span>
+              <span class="grid-cell main-track">2</span>
+              <span class="grid-cell main-track">3</span>
+              <span class="grid-cell main-track">4</span>
+              <span class="grid-cell main-track">5</span>
+              <span class="grid-cell main-track">6</span>
+              <span class="grid-cell main-track">7</span>
+              <span class="grid-cell main-track">8</span>
+              <span class="grid-cell aside-track">9</span>
+              <span class="grid-cell aside-track">10</span>
+              <span class="grid-cell aside-track">11</span>
+              <span class="grid-cell aside-track">12</span>
+            </div>
+            <div class="grid-legend">
+              <span><i class="legend-main"></i> Main — 8 ustun</span>
+              <span><i class="legend-aside"></i> Aside — 4 ustun</span>
+            </div>
           </div>
         </section>
 
