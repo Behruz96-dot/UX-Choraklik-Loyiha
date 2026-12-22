@@ -1,37 +1,209 @@
-/* Barcha elementlar uchun */
+/* Umumiy sozlamalar */
 * {
   box-sizing: border-box;
 }
 
-/* Boshlang'ich stillar */
-.main, .aside {
-  background: #eef2ff;
-  padding: 16px;
-  min-height: 120px;
+body {
+  margin: 0;
+  padding: 32px 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #172554;
+  background: #f8fafc;
+  line-height: 1.6;
 }
 
 /* 12 ustunli Grid konteyner */
 .container {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 16px; /* 8pt tizimiga mos */
+  gap: 16px; /* 8pt tizimiga mos: 8, 16, 24, 32... */
+  width: calc(100% - 32px);
   max-width: 1200px;
   margin: 0 auto;
 }
 
-/* Asosiy kontent - 8 ta ustun */
+/* Sahifa sarlavhasi — 12 ustun */
+.page-heading {
+  grid-column: span 12;
+  padding: 8px 0 16px;
+}
+
+.eyebrow,
+.section-tag {
+  display: inline-block;
+  margin: 0 0 8px;
+  color: #4f46e5;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.2;
+}
+
+.intro {
+  margin-bottom: 0;
+  color: #64748b;
+}
+
+/* Boshlang'ich talab: asosiy kontent va yon panel */
+.main,
+.aside {
+  min-height: 120px;
+  padding: 24px;
+  background: #eef2ff;
+  border: 1px solid #dbe4ff;
+  border-radius: 12px;
+}
+
 .main {
   grid-column: span 8;
 }
 
-/* Yon panel - 4 ta ustun */
 .aside {
   grid-column: span 4;
+  background: #f1f5ff;
 }
 
-/* Mobil qurilmalar uchun */
+.main h2,
+.aside h2 {
+  margin-bottom: 8px;
+  font-size: 24px;
+}
+
+.lead,
+.aside-intro {
+  color: #475569;
+}
+
+.content-card {
+  margin-top: 16px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #dbe4ff;
+  border-radius: 10px;
+}
+
+.content-card h3 {
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.content-card p {
+  margin-bottom: 16px;
+  color: #475569;
+}
+
+/* 12 ustun taqsimotining ko'rgazmali namunasi */
+.column-preview {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.main-columns {
+  grid-column: span 8;
+  padding: 12px 8px;
+  color: #ffffff;
+  background: #4f46e5;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.aside-columns {
+  grid-column: span 4;
+  padding: 12px 8px;
+  color: #1e40af;
+  background: #dbeafe;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* 8pt tizimidagi qiymatlar */
+.spacing-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.spacing-values span {
+  padding: 6px 10px;
+  color: #475569;
+  background: #f1f5f9;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.spacing-values .active {
+  color: #ffffff;
+  background: #4f46e5;
+}
+
+/* Yon panel ma'lumotlari */
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #dbe4ff;
+  border-radius: 8px;
+}
+
+.info-label {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.info-item strong {
+  font-size: 14px;
+}
+
+.page-footer {
+  grid-column: span 12;
+  padding: 8px 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.page-footer p {
+  margin: 0;
+}
+
+/* Mobil qurilmalar: barcha asosiy bloklar to'liq kenglikda */
 @media (max-width: 600px) {
-  .main, .aside {
+  body {
+    padding: 20px 0;
+  }
+
+  .page-heading,
+  .main,
+  .aside,
+  .page-footer {
     grid-column: span 12;
+  }
+
+  .main,
+  .aside {
+    padding: 18px;
+  }
+
+  .content-card {
+    padding: 16px;
   }
 }
