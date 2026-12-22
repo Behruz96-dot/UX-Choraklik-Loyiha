@@ -200,42 +200,78 @@ h1 {
   font-size: 13px;
 }
 
-/* 8 + 4 ustun taqsimotining vizual namunasi */
-.grid-demo {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 8px;
+/* 12 ta ustunni ko'z bilan aniq ko'rsatadigan Grid sxemasi */
+.grid-demo-wrap {
   margin-top: 18px;
+  padding: 14px;
+  background: #f8faff;
+  border: 1px solid #e0e7ff;
+  border-radius: 10px;
 }
 
-.demo-main,
-.demo-aside {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 76px;
-  padding: 12px;
-  border-radius: 9px;
-  font-size: 12px;
+.demo-caption {
+  margin: 0 0 10px !important;
+  color: #475569 !important;
+  font-size: 11px !important;
   font-weight: 700;
 }
 
-.demo-main {
-  grid-column: span 8;
+.grid-demo {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.grid-cell {
+  display: grid;
+  min-width: 0;
+  min-height: 48px;
+  place-items: center;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.main-track {
   color: #ffffff;
-  background: linear-gradient(135deg, #4338ca, #6366f1);
+  background: linear-gradient(145deg, #4338ca, #6366f1);
 }
 
-.demo-aside {
-  grid-column: span 4;
-  color: #3730a3;
-  background: #e0e7ff;
+.aside-track {
+  color: #312e81;
+  background: #c7d2fe;
+  border: 1px solid #a5b4fc;
 }
 
-.demo-main strong,
-.demo-aside strong {
-  margin-top: 3px;
-  font-size: 19px;
+.grid-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 11px;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.grid-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.grid-legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+.legend-main {
+  background: #4f46e5;
+}
+
+.legend-aside {
+  background: #a5b4fc;
 }
 
 /* 8pt spacing ko'rsatkichlari */
